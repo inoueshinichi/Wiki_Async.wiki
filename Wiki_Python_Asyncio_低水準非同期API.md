@@ -429,8 +429,30 @@ async def main():
         print(f"User's management process pool: {result}")
 
 if __name__ == "__main__":
-    asyncio.run(main())
-    
+    asyncio.run(main())    
 ```
 
+### loop.set_default_executor(executor)
++ ThreadPoolExecutorのインスタンス出なければならない (> 3.11)
 
+## 15. エラーハンドリングAPI
++ イベントループ内での例外の扱い方
+
+### loop.set_exception_handler(handler)
++ ハンドラをイベントループの新しい例外ハンドラに設定する
++ ハンドラ(コールバック)の関数シグネチャは, Awaitable? (loop, context)であることが必須.
+
+### loop.get_exception_handler(context)
+
+### loop.call_exception_handler(context)
+
+## 16. デバッグモードの有効化
++ asyncioの文脈でデバッグ処理を出力する
+
+### loop.get_debug()
++ デバッグモードの現在の状態を取得
+
+### loop.set_debug(enabled: bool)
++ デバッグモードを設定
+
+### loop.show_callback_duration(time)
