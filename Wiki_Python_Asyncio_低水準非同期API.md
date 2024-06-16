@@ -318,3 +318,30 @@ coroutine loop.start_tls(
 ### coroutine loop.sock_sendfile(~)
 + 後で記入
 
+## 11. DNS
++ 
+
+### loop.getaddrinfo
++ socket.getaddrinfo()の非同期版
+```
+coroutine loop.getaddrinfo(
+    host,
+    port,
+    *,
+    family=0,
+    type=0,
+    proto=0,
+    flags=0,
+)
+```
+
+### loop.getnameinfo
++ socket.getnameinfo()の非同期版
+```
+coroutine loop.getnameinfo(
+    socketaddr,
+    flags=0,
+)
+```
+
+## 12. 
