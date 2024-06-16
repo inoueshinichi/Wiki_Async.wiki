@@ -344,4 +344,25 @@ coroutine loop.getnameinfo(
 )
 ```
 
-## 12. 
+## 12. パイプとやりとりする
+
+### loop.connect_read_pipe
++ イベントループの読み込み側終端にパイプを作る
++ 読み込み用の(transport, protocol)のペアを返す
+```
+coroutine loop.connect_read_pipe(
+    protocol_factory,
+    pipe,
+)
+```
+
+#### loop.connect_write_pipe
++ イベントループの書き込み側終端にパイプを作る
++ 書き込み用の(transport, protocol)
+```
+coroutine loop.connect_write_pipe(
+    protocol_factory,
+    pipe,
+)
+```
+
