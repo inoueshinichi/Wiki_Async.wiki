@@ -366,3 +366,71 @@ coroutine loop.connect_write_pipe(
 )
 ```
 
+## 13. UNIXシグナル
+
+### loop.add_signal_handler(signum, callback, *args)
++ signumに対するコールバックを登録する
++ signal.signal()とは異なる
++ 異なるsignumの場合, ValueErrorを出す
++ ハンドラ設定が異なる場合, RuntimeError
++ この関数はメインスレッドから呼び出す必要がある
+
+### bool loop.remove_signal_handler(sig)
++ sigに対するハンドラを削除
+
+## 14. スレッドまたはプロセスプールでコードを実行する
+
+### awaitable loop.run_in_executor(executor, func, *args)
++ 指定したexecutorで関数funcが実行されるようにTaskにラップしてスケジューリングする
++ executorは, concurrent.futures.Executorのインスタンスである必要がある.
++ executorは, Noneの場合, デフォルトのexecutorが使われる.
+
+```
+e.g.
+
+import asyncio
+import concurrent.futures
+
+# ブロッキングIO
+def blocking_io():
+    with open('/dev/urandom', 'rb') as f:
+        return f.read(100)
+
+# CPUバウンドな処理
+def cpu_bound():
+    return sum( i*i for i in range(10*7))
+
+
+# 非同期の文脈
+async def main():
+    loop = asyncio.get_running_loop()
+    
+    # 1. OS管理の用意したOSスレッド上でイベントループを実行する
+    result = await loop.run_in_executor(
+        None,
+        blocking_io,
+    )
+    print(f"OS's management thread pool: {result}")
+
+    # 2. ユーザー管理のカスタムスレッドプール上でイベントループを実行する
+    with concurrent.futures.ThreadPoolExecutor() as pool:
+        result = await loop.run_in_executor(
+            pool,
+            blocking_io,
+        )
+        print(f"User's management thread pool: {result}")
+
+    # 3. カスタムプロセスプール上でイベントループを実行する
+    with concurrent.futures.ProcessPoolExecutor() as pool:
+        result = await loop.run_in_executor(
+            pool,
+            cpu_bound,
+        )
+        print(f"User's management process pool: {result}")
+
+if __name__ == "__main__":
+    asyncio.run(main())
+    
+```
+
+
