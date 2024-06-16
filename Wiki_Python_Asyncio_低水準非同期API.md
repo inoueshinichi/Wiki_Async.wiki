@@ -274,3 +274,15 @@ coroutine loop.start_tls(
     ssl_shutdown_timeout=None,
 )
 ```
+
+## 9. ファイル記述子の監視
+
+### loop.add_reader(fd, callback, *args)
++ ファイル記述子fdを監視して, fdが読み書き可能になると指定した引数で、callbackを実行する.
+
+### loop.add_writer(fd, callback, *args)
++ 書き込み可能なfdだとTrueを返す. 
+
+### loop.remove_reader(fd)
++ 読み込み可能なfdだとTrueを返す. 監視を停止する.
+
