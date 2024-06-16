@@ -190,9 +190,10 @@ coroutine loop.create_unix_connection(
 ```
 
 ## 6. ネットワークサーバの生成
+
 ### loop.create_server
-+ 
-+ 
++ TPCサーバーを作成する
++ Severオブジェクトを返す 
 ```
 coroutine loop.create_server(
     protocol_factory,
@@ -211,3 +212,22 @@ coroutine loop.create_server(
     start_servering=True,
 )
 ```
+
+### loop.create_unix_server
++ Unixソケットサーバを作成
++ Serverオブジェクトを返す
++ family=AF_UNIX
+```
+coroutine loop.create_unix_server(
+    protocol_factory,
+    path=None,
+    *,
+    sock=None,
+    backlokg=100,
+    ssl=None,
+    ssl_handshake_timeout=None,
+    ssl_shutdown_timeout=None,
+    start_servering=True,
+)
+```
+
