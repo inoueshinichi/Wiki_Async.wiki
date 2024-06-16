@@ -231,3 +231,46 @@ coroutine loop.create_unix_server(
 )
 ```
 
+### loop.connect_accepted_socket
++ すでに確立した接続をtransportとprotocolのペアでラップする
+```
+coroutine loop.connect_accepted_socket(
+    protocol_famiry,
+    socket,
+    *,
+    ssl=None,
+    ssl_handshake_timeout=None,
+    ssl_shutdown_timeout=None,
+)
+```
+
+## 7. ファイル転送
+
+### loop.sendfile
++ transportを通じて, fileを転送する. 転送した総バイト数を返す 
++ 高レベルAPIのos.sendfile()で代替可能
+```
+coroutine loop.sendfile(
+    transport,
+    file, # バイナリモード
+    offset=0,
+    count=None,
+    *,
+    fallback=True,
+)
+```
+
+## 8. TLSへのアップグレード
++ TLS/エンコーダ/デコーダインスタンスを生成.
+```
+coroutine loop.start_tls(
+    transport,
+    protocol,
+    sslcontext, # SSLContext
+    *,
+    server_side=False,
+    server_hostname=None,
+    ssl_handshake_timeout=None,
+    ssl_shutdown_timeout=None,
+)
+```
