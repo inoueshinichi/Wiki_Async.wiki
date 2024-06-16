@@ -286,3 +286,35 @@ coroutine loop.start_tls(
 ### loop.remove_reader(fd)
 + 読み込み可能なfdだとTrueを返す. 監視を停止する.
 
+## 10. ソケットオブジェクトと直接やりとりする
+
+### coroutine loop.sock_recv(sock, nbytes)
++ socket.recv()の非同期版
++ TCP
+
+### coroutine loop.sock_recv_info(sock, buf)
++ socket.sock_recv_info()の非同期版
+
+### coroutine loop.sock_recfrom(sock, bufsize)
++ socket.recvfrom()の非同期版
++ UDP
+
+### coroutine loop.sock_sendall(socket, data)
++ socket.sendall()の非同期版
++ TCP
+
+### coroutine loop.sendto(socket, data, addredss)
++ socket.sendto()の非同期版
++ UDP
+
+### coroutine loop.sock_connect(sock, address)
++ socket.connect()の非同期版
++ TCP
+
+### coroutine loop.sock_acccept(sock)
++ socket.accept()の非同期版
++ TCP
+
+### coroutine loop.sock_sendfile(~)
++ 後で記入
+
