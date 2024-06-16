@@ -1,4 +1,4 @@
-# PythonのAsyncioによる非同期制御の基礎
+# PythonのAsyncioの低水準非同期API
 
 ## 参考
 + https://docs.python.org/ja/3/library/asyncio.html
