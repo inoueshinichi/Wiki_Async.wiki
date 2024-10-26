@@ -121,14 +121,32 @@
 + transport.terminate()
 + transport.close()
 
-### プロトコル
+### TCPプロトコル
 + callback connection_made()
 + callback connection_lost()
 + callback pause_writeing()
 + callback resume_writing()
 
-### ストリーミングプロトコル(TCP, Unix, Pipe)
+### ストリーミングプロトコル(TCP, UnixPipe)
 + callback data_received()
 + callback eof_received()
 
 #### バッファリングされたストリーミングプロトコル
++ callback get_buffer()
++ callback buffer_updated()
++ callback eof_received()
+
+### UDPプロトコル
++ callback datagram_received()
++ callback error_received()
+
+### サブプロセスプロトコル
++ callback pipe_data_received()
++ callback pipe_connection_lost()
++ callback process_exited()
+
+### イベントループのポリシー
++ asyncio.get_event_loop_policy()
++ asyncio.set_event_loop_policy()
++ AbstractEventLoopPolicy
+
