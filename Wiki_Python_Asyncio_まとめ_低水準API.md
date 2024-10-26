@@ -86,5 +86,49 @@
 + loop.get_exception_handler()
 + loop.default_exception_handler()
 
+### TCPトランスポート
++ transport.close()
++ transport.is_closing()
++ transport.get_extra_info()
++ transport.set_protocol()
++ transport.get_protocol()
 
+### 読み込みトランスポート
++ transport.is_reading()
++ transport.pause_reading()
++ transport.resume_reading()
 
+### 書き込みトランスポート
++ transport.write()
++ transport.writelines()
++ transport.can_write_eaf()
++ transport.write_eaf()
++ transport.about()
++ transport.get_write_buffer_size()
++ transport.get_write_buffer_limits()
++ transport.set_write_buffer_limits()
+
+### UDPトランスポート
++ transport.sendto()
++ transport.abort()
+
+### サブプロセス化されたトランスポート
++ transport.get_pid()
++ transport.get_pipe_transport()
++ transport.get_returncode()
++ transport.kill()
++ transport.send_signal()
++ transport.terminate()
++ transport.close()
+
+### プロトコル
++ callback connection_made()
++ callback connection_lost()
++ callback pause_writeing()
++ callback resume_writing()
+
+### ストリーミングプロトコル(TCP, Unix, Pipe)
++ callback data_received()
++ callback eof_received()
+
+#### バッファリングされたストリーミングプロトコル
