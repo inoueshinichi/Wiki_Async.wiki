@@ -29,6 +29,7 @@
 + objがcoroutineの場合(asyncio.iscoroutine()), objをラップしたTaskオブジェクトを返す
 + ↑の場合, coroutineは, asyncio.ensure_future()によりスケジューリングされる
 + 上記以外, raise TypeError
++ objが, Awaitableオブジェクト(coroutine, task, future)の場合, Taskオブジェクトを返す (inspect.isawaitable())
 + Python3.10以降で非推奨
 
 ### Futureオブジェクトのメソッド
