@@ -81,5 +81,10 @@
 + loop.subprocess_shell()
 
 ### エラー処理
-+ loop.
++ loop.call_exception_handler()
++ loop.set_exception_handler()
++ loop.get_exception_handler()
++ loop.default_exception_handler()
+
+
 
