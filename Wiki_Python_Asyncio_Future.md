@@ -1,4 +1,12 @@
 # Python Asyncio Futureオブジェクト
++ asyncio.Futureは, concurrent.futures.Futureを模倣して作られた
+
+## 差異
++ concurrent.futures.Futureは, awaitできない
++ asyncio.Future.result()とasyncio.Future.exception()には, timeoutが存在しない
++ asyncio.Future.add_done_callback()によって登録されたコールバックは, 即座にスケジューリングされず, loop.call_soon()によりスケジュールされる.
++ asyncio.Futureは, concurrent.futures.wait()とconcurrent.futures.completed()との互換性はない
++ concurrent.futures.Future.cancel()には, msg引数がない
 
 ## 参考
 + https://docs.python.org/ja/3.12/library/asyncio-future.html
@@ -24,14 +32,15 @@
 + Python3.10以降で非推奨
 
 ### Futureオブジェクトのメソッド
-+ fut.result() ※Futureがキャンセルされている場合, raise CancelledError. ※resultが決まっていない状態でアクセスした場合, raise InvalidStateError.
-+ fut.set_result(result)
-+ fut.set_exception(exception)
-+ fut.done() : bool
-+ fut.canceled() : bool
-+ fut.add_done_callback(callback, *, loop=None) ※ callbackは, futureのみの引数, Futureオブジェクトの状態が確定したときに実行するコールバックを追加する
-+ fut.remove_done_callback(callback) ※ コールバックが複数追加されていない限り, 1が返る(int)
-+ fut.cancel(msg=None) : bool ※ Futureをキャンセルしてコールバックをスケジュールする. すでに完了orキャンセル状態の場合False.
-+ fut.exception() : Exception ※ Futureがキャンセルされている場合, raise CancelledError. ※ 状態が定まっている場合, raise InvalidStateError
-+ fut.get_loop() : AbstractEventLoop? ※ Futureオブジェクトが束縛されているイベントループを返す.
++ Any fut.result() ※Futureがキャンセルされている場合, raise CancelledError. ※resultが決まっていない状態でアクセスした場合, raise InvalidStateError.
++ void fut.set_result(result)
++ void fut.set_exception(exception)
++ bool fut.done()
++ bool fut.canceled()
++ int fut.add_done_callback(callback, *, loop=None) ※ callbackは, futureのみの引数, Futureオブジェクトの状態が確定したときに実行するコールバックを追加する
++ int fut.remove_done_callback(callback) ※ コールバックが複数追加されていない限り, 1が返る(int)
++ bool fut.cancel(msg=None) ※ Futureをキャンセルしてコールバックをスケジュールする. すでに完了orキャンセル状態の場合False.
++ exception fut.exception() ※ Futureがキャンセルされている場合, raise CancelledError. ※ 状態が定まっている場合, raise InvalidStateError
++ AbstractEventLoop fut.get_loop() ※ Futureオブジェクトが束縛されているイベントループを返す.
 
+###
