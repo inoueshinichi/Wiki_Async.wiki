@@ -62,3 +62,28 @@ Hello : 1sec/1sec だけWorldと並行処理
 World : 1sec/2sec だけHelloと並行処理
 Finished at 17:13:55 (+2)
 ```
+
++ e.g.3 : TaskGroupを使ったコルーチンの並列化処理
+```
+import asyncio
+import time
+
+async def say_after(delay, what):
+  await asyncio.sleep(delay)
+  print(what)
+
+async def main():
+  async with asyncio.TaskGroup as tg:
+    task1 = tg.create_task(say_after(1, 'Hello'))
+    task2 = tg.create_task(say_after(2, 'World'))
+    print(f"Started at {time.strftime('%X')}")
+
+  print(f"Finished at {time.strftime('%X')}")
+
+<output>
+Started at 17::13:52
+Hello : 1sec/1sec だけWorldと並行処理
+World : 1sec/2sec だけHelloと並行処理
+Finished at 17:13:55 (+2)
+```
+
