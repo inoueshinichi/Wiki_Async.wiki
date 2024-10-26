@@ -48,5 +48,38 @@
 + await loop.create_connection() : tcp
 + await loop.create_server() : tcp
 + await loop.create_unix_connection() : unix
++ await loop.create_accepted_socket()
++ await loop.create_datagram_endpoint() : udp
++ await loop.sendfile()
++ await loop.start_tls()
++ await loop.connect_read_pipe()
++ await loop.connect_write_pipe()
 
+### ソケット
++ await loop.sock_recv() : tcp
++ await loop.sock_recv_into() : tcp
++ await loop.sock_recvfrom() : udp
++ await loop.sock_recvfrom_into() : udp
++ await loop.sock_sendall() : tcp
++ await loop.sock_sendto() : udp
++ await loop.sock_connect()
++ await loop.sock_accept()
++ await loop.sock_sendfile()
+
+#### File Descriptorの監視・開始・停止・R/W
++ loop.add_reader()
++ loop.remove_reader()
++ loop.add_writer()
++ loop.remove_writer()
+
+### Unixシグナル
++ loop.add_signal_handler()
++ loop.remove_signal_handler()
+
+### サブプロセス
++ loop.subprocess_exec()
++ loop.subprocess_shell()
+
+### エラー処理
++ loop.
 
